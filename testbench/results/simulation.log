@@ -1,0 +1,149 @@
+ARM SINGLE-CYCLE PROCESSOR - DESIGN VERIFICATION LOG
+================================================================================
+[START] TEST 1: ADD / SUB (Arithmetic & Boundary)
+--------------------------------------------------------------------------------
+  [PASS] RESET (TEST 1: ADD / SUB (Arithmetic & Boundary) cold reset): PC=0x00000000 Flags=0000
+  [PASS] cyc=  0 PC=00 SUB (e04f000f) | ALURes=00000000 Res=00000000 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=04
+  [PASS] cyc=  1 PC=04 ADD (e2801000) | ALURes=00000000 Res=00000000 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=08
+  [PASS] cyc=  2 PC=08 ADD (e2802019) | ALURes=00000019 Res=00000019 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=0c
+  [PASS] cyc=  3 PC=0c ADD (e0823000) | ALURes=00000019 Res=00000019 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=10
+  [PASS] cyc=  4 PC=10 SUB (e0424000) | ALURes=00000019 Res=00000019 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=14
+  [PASS] cyc=  5 PC=14 SUB (e0525003) | ALURes=00000000 Res=00000000 RW=1 MW=0 PCS=0 Flags=0110 -> NextPC=18
+  [PASS] cyc=  6 PC=18 SUB (e250600a) | ALURes=fffffff6 Res=fffffff6 RW=1 MW=0 PCS=0 Flags=1000 -> NextPC=1c
+  [PASS] cyc=  7 PC=1c ADD (e286700f) | ALURes=00000005 Res=00000005 RW=1 MW=0 PCS=0 Flags=1000 -> NextPC=20
+  [PASS] cyc=  8 PC=20 SUB (e247800c) | ALURes=fffffff9 Res=fffffff9 RW=1 MW=0 PCS=0 Flags=1000 -> NextPC=24
+  [PASS] cyc=  9 PC=24 LDR (e5909000) | ALURes=00000000 Res=7fffffff RW=1 MW=0 PCS=0 Flags=1000 -> NextPC=28
+  [PASS] cyc= 10 PC=28 LDR (e590a004) | ALURes=00000004 Res=80000000 RW=1 MW=0 PCS=0 Flags=1000 -> NextPC=2c
+  [PASS] cyc= 11 PC=2c LDR (e590b008) | ALURes=00000008 Res=ffffffff RW=1 MW=0 PCS=0 Flags=1000 -> NextPC=30
+  [PASS] cyc= 12 PC=30 LDR (e590c00c) | ALURes=0000000c Res=00000001 RW=1 MW=0 PCS=0 Flags=1000 -> NextPC=34
+  [PASS] cyc= 13 PC=34 ADD (e099100c) | ALURes=80000000 Res=80000000 RW=1 MW=0 PCS=0 Flags=1001 -> NextPC=38
+  [PASS] cyc= 14 PC=38 SUB (e05a200c) | ALURes=7fffffff Res=7fffffff RW=1 MW=0 PCS=0 Flags=0011 -> NextPC=3c
+  [PASS] cyc= 15 PC=3c ADD (e09b300c) | ALURes=00000000 Res=00000000 RW=1 MW=0 PCS=0 Flags=0110 -> NextPC=40
+  [PASS] cyc= 16 PC=40 SUB (e050400c) | ALURes=ffffffff Res=ffffffff RW=1 MW=0 PCS=0 Flags=1000 -> NextPC=44
+  [PASS] cyc= 17 PC=44 ADD (e087e008) | ALURes=fffffffe Res=fffffffe RW=1 MW=0 PCS=0 Flags=1000 -> NextPC=48
+--------------------------------------------------------------------------------
+[END  ] TEST 1: ADD / SUB (Arithmetic & Boundary) -> PASS (checks=19, pass=19, fail=0)
+================================================================================
+[START] TEST 2: AND / ORR (Bitwise Logic Patterns)
+--------------------------------------------------------------------------------
+  [PASS] RESET (TEST 2: AND / ORR (Bitwise Logic Patterns) cold reset): PC=0x00000000 Flags=0000
+  [PASS] cyc=  0 PC=00 SUB (e04f000f) | ALURes=00000000 Res=00000000 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=04
+  [PASS] cyc=  1 PC=04 LDR (e5901000) | ALURes=00000000 Res=00000000 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=08
+  [PASS] cyc=  2 PC=08 LDR (e5902004) | ALURes=00000004 Res=ffffffff RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=0c
+  [PASS] cyc=  3 PC=0c LDR (e5903008) | ALURes=00000008 Res=aaaaaaaa RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=10
+  [PASS] cyc=  4 PC=10 LDR (e590400c) | ALURes=0000000c Res=55555555 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=14
+  [PASS] cyc=  5 PC=14 LDR (e5905010) | ALURes=00000010 Res=00000001 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=18
+  [PASS] cyc=  6 PC=18 LDR (e5906014) | ALURes=00000014 Res=80000000 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=1c
+  [PASS] cyc=  7 PC=1c AND (e0117001) | ALURes=00000000 Res=00000000 RW=1 MW=0 PCS=0 Flags=0100 -> NextPC=20
+  [PASS] cyc=  8 PC=20 ORR (e1918001) | ALURes=00000000 Res=00000000 RW=1 MW=0 PCS=0 Flags=0100 -> NextPC=24
+  [PASS] cyc=  9 PC=24 AND (e0129002) | ALURes=ffffffff Res=ffffffff RW=1 MW=0 PCS=0 Flags=1000 -> NextPC=28
+  [PASS] cyc= 10 PC=28 ORR (e182a001) | ALURes=ffffffff Res=ffffffff RW=1 MW=0 PCS=0 Flags=1000 -> NextPC=2c
+  [PASS] cyc= 11 PC=2c AND (e013b004) | ALURes=00000000 Res=00000000 RW=1 MW=0 PCS=0 Flags=0100 -> NextPC=30
+  [PASS] cyc= 12 PC=30 ORR (e193c004) | ALURes=ffffffff Res=ffffffff RW=1 MW=0 PCS=0 Flags=1000 -> NextPC=34
+  [PASS] cyc= 13 PC=34 AND (e0027005) | ALURes=00000001 Res=00000001 RW=1 MW=0 PCS=0 Flags=1000 -> NextPC=38
+  [PASS] cyc= 14 PC=38 ORR (e1818006) | ALURes=80000000 Res=80000000 RW=1 MW=0 PCS=0 Flags=1000 -> NextPC=3c
+  [PASS] cyc= 15 PC=3c AND (e2039055) | ALURes=00000000 Res=00000000 RW=1 MW=0 PCS=0 Flags=1000 -> NextPC=40
+  [PASS] cyc= 16 PC=40 ORR (e385a0aa) | ALURes=000000ab Res=000000ab RW=1 MW=0 PCS=0 Flags=1000 -> NextPC=44
+--------------------------------------------------------------------------------
+[END  ] TEST 2: AND / ORR (Bitwise Logic Patterns) -> PASS (checks=18, pass=18, fail=0)
+================================================================================
+[START] TEST 3: LDR / STR (Memory Read, Write, Overwrite, RAW)
+--------------------------------------------------------------------------------
+  [PASS] RESET (TEST 3: LDR / STR (Memory Read, Write, Overwrite, RAW) cold reset): PC=0x00000000 Flags=0000
+  [PASS] cyc=  0 PC=00 SUB (e04f000f) | ALURes=00000000 Res=00000000 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=04
+  [PASS] cyc=  1 PC=04 LDR (e5901000) | ALURes=00000000 Res=00000000 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=08
+  [PASS] cyc=  2 PC=08 LDR (e5902004) | ALURes=00000004 Res=deadbeef RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=0c
+  [PASS] cyc=  3 PC=0c LDR (e5903008) | ALURes=00000008 Res=a5a5a5a5 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=10
+  [PASS] cyc=  4 PC=10 LDR (e5904010) | ALURes=00000010 Res=12345678 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=14
+  [PASS] cyc=  5 PC=14 ADD (e2805020) | ALURes=00000020 Res=00000020 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=18
+  [PASS] cyc=  6 PC=18 STR (e5852000) | ALURes=00000020 Res=00000000 RW=0 MW=1 PCS=0 Flags=0000 -> NextPC=1c
+  [PASS] cyc=  7 PC=1c STR (e5853004) | ALURes=00000024 Res=00000000 RW=0 MW=1 PCS=0 Flags=0000 -> NextPC=20
+  [PASS] cyc=  8 PC=20 STR (e5851008) | ALURes=00000028 Res=00000000 RW=0 MW=1 PCS=0 Flags=0000 -> NextPC=24
+  [PASS] cyc=  9 PC=24 STR (e58040fc) | ALURes=000000fc Res=00000000 RW=0 MW=1 PCS=0 Flags=0000 -> NextPC=28
+  [PASS] cyc= 10 PC=28 LDR (e5956000) | ALURes=00000020 Res=deadbeef RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=2c
+  [PASS] cyc= 11 PC=2c STR (e5854000) | ALURes=00000020 Res=deadbeef RW=0 MW=1 PCS=0 Flags=0000 -> NextPC=30
+  [PASS] cyc= 12 PC=30 LDR (e5957000) | ALURes=00000020 Res=12345678 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=34
+  [PASS] cyc= 13 PC=34 LDR (e5958004) | ALURes=00000024 Res=a5a5a5a5 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=38
+  [PASS] cyc= 14 PC=38 LDR (e59090fc) | ALURes=000000fc Res=12345678 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=3c
+--------------------------------------------------------------------------------
+[END  ] TEST 3: LDR / STR (Memory Read, Write, Overwrite, RAW) -> PASS (checks=16, pass=16, fail=0)
+================================================================================
+[START] TEST 4: BEQ (Taken, Not-Taken, Forward & Backward Loop)
+--------------------------------------------------------------------------------
+  [PASS] RESET (TEST 4: BEQ (Taken, Not-Taken, Forward & Backward Loop) cold reset): PC=0x00000000 Flags=0000
+  [PASS] cyc=  0 PC=00 SUB (e04f000f) | ALURes=00000000 Res=00000000 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=04
+  [PASS] cyc=  1 PC=04 ADD (e280100a) | ALURes=0000000a Res=0000000a RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=08
+  [PASS] cyc=  2 PC=08 ADD (e2802005) | ALURes=00000005 Res=00000005 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=0c
+  [PASS] cyc=  3 PC=0c ADD (e280300a) | ALURes=0000000a Res=0000000a RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=10
+  [PASS] cyc=  4 PC=10 SUB (e0514002) | ALURes=00000005 Res=00000005 RW=1 MW=0 PCS=0 Flags=0010 -> NextPC=14
+  [PASS] cyc=  5 PC=14 BEQ (0a000000) | ALURes=0000001c Res=0000001c RW=0 MW=0 PCS=0 Flags=0010 -> NextPC=18
+  [PASS] cyc=  6 PC=18 ADD (e2805001) | ALURes=00000001 Res=00000001 RW=1 MW=0 PCS=0 Flags=0010 -> NextPC=1c
+  [PASS] cyc=  7 PC=1c SUB (e0514003) | ALURes=00000000 Res=00000000 RW=1 MW=0 PCS=0 Flags=0110 -> NextPC=20
+  [PASS] cyc=  8 PC=20 BEQ (0a000000) | ALURes=00000028 Res=00000028 RW=0 MW=0 PCS=1 Flags=0110 -> NextPC=28
+  [PASS] cyc=  9 PC=28 ADD (e2806003) | ALURes=00000003 Res=00000003 RW=1 MW=0 PCS=0 Flags=0110 -> NextPC=2c
+  [PASS] cyc= 10 PC=2c ADD (e2807000) | ALURes=00000000 Res=00000000 RW=1 MW=0 PCS=0 Flags=0110 -> NextPC=30
+  [PASS] cyc= 11 PC=30 ADD (e287700a) | ALURes=0000000a Res=0000000a RW=1 MW=0 PCS=0 Flags=0110 -> NextPC=34
+  [PASS] cyc= 12 PC=34 SUB (e2566001) | ALURes=00000002 Res=00000002 RW=1 MW=0 PCS=0 Flags=0010 -> NextPC=38
+  [PASS] cyc= 13 PC=38 BEQ (0a000001) | ALURes=00000044 Res=00000044 RW=0 MW=0 PCS=0 Flags=0010 -> NextPC=3c
+  [PASS] cyc= 14 PC=3c SUB (e0508000) | ALURes=00000000 Res=00000000 RW=1 MW=0 PCS=0 Flags=0110 -> NextPC=40
+  [PASS] cyc= 15 PC=40 BEQ (0afffffa) | ALURes=00000030 Res=00000030 RW=0 MW=0 PCS=1 Flags=0110 -> NextPC=30
+  [PASS] cyc= 16 PC=30 ADD (e287700a) | ALURes=00000014 Res=00000014 RW=1 MW=0 PCS=0 Flags=0110 -> NextPC=34
+  [PASS] cyc= 17 PC=34 SUB (e2566001) | ALURes=00000001 Res=00000001 RW=1 MW=0 PCS=0 Flags=0010 -> NextPC=38
+  [PASS] cyc= 18 PC=38 BEQ (0a000001) | ALURes=00000044 Res=00000044 RW=0 MW=0 PCS=0 Flags=0010 -> NextPC=3c
+  [PASS] cyc= 19 PC=3c SUB (e0508000) | ALURes=00000000 Res=00000000 RW=1 MW=0 PCS=0 Flags=0110 -> NextPC=40
+  [PASS] cyc= 20 PC=40 BEQ (0afffffa) | ALURes=00000030 Res=00000030 RW=0 MW=0 PCS=1 Flags=0110 -> NextPC=30
+  [PASS] cyc= 21 PC=30 ADD (e287700a) | ALURes=0000001e Res=0000001e RW=1 MW=0 PCS=0 Flags=0110 -> NextPC=34
+  [PASS] cyc= 22 PC=34 SUB (e2566001) | ALURes=00000000 Res=00000000 RW=1 MW=0 PCS=0 Flags=0110 -> NextPC=38
+  [PASS] cyc= 23 PC=38 BEQ (0a000001) | ALURes=00000044 Res=00000044 RW=0 MW=0 PCS=1 Flags=0110 -> NextPC=44
+  [PASS] cyc= 24 PC=44 AND (e0119000) | ALURes=00000000 Res=00000000 RW=1 MW=0 PCS=0 Flags=0110 -> NextPC=48
+  [PASS] cyc= 25 PC=48 BEQ (0a000000) | ALURes=00000050 Res=00000050 RW=0 MW=0 PCS=1 Flags=0110 -> NextPC=50
+--------------------------------------------------------------------------------
+[END  ] TEST 4: BEQ (Taken, Not-Taken, Forward & Backward Loop) -> PASS (checks=27, pass=27, fail=0)
+================================================================================
+[START] TEST 5: INTEGRATION (All 7 Instructions + Data Deps + Mem + Branch)
+--------------------------------------------------------------------------------
+  [PASS] RESET (TEST 5: INTEGRATION (All 7 Instructions + Data Deps + Mem + Branch) cold reset): PC=0x00000000 Flags=0000
+  [PASS] cyc=  0 PC=00 SUB (e04f000f) | ALURes=00000000 Res=00000000 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=04
+  [PASS] cyc=  1 PC=04 ADD (e2802005) | ALURes=00000005 Res=00000005 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=08
+  [PASS] cyc=  2 PC=08 LDR (e5903010) | ALURes=00000010 Res=0000000c RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=0c
+  [PASS] cyc=  3 PC=0c SUB (e2437009) | ALURes=00000003 Res=00000003 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=10
+  [PASS] cyc=  4 PC=10 ORR (e1874002) | ALURes=00000007 Res=00000007 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=14
+  [PASS] cyc=  5 PC=14 AND (e0035004) | ALURes=00000004 Res=00000004 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=18
+  [PASS] cyc=  6 PC=18 ADD (e0855004) | ALURes=0000000b Res=0000000b RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=1c
+  [PASS] cyc=  7 PC=1c SUB (e0558007) | ALURes=00000008 Res=00000008 RW=1 MW=0 PCS=0 Flags=0010 -> NextPC=20
+  [PASS] cyc=  8 PC=20 BEQ (0a000003) | ALURes=00000034 Res=00000034 RW=0 MW=0 PCS=0 Flags=0010 -> NextPC=24
+  [PASS] cyc=  9 PC=24 STR (e5834054) | ALURes=00000060 Res=00000000 RW=0 MW=1 PCS=0 Flags=0010 -> NextPC=28
+  [PASS] cyc= 10 PC=28 LDR (e5906060) | ALURes=00000060 Res=00000007 RW=1 MW=0 PCS=0 Flags=0010 -> NextPC=2c
+  [PASS] cyc= 11 PC=2c SUB (e0549006) | ALURes=00000000 Res=00000000 RW=1 MW=0 PCS=0 Flags=0110 -> NextPC=30
+  [PASS] cyc= 12 PC=30 BEQ (0a000000) | ALURes=00000038 Res=00000038 RW=0 MW=0 PCS=1 Flags=0110 -> NextPC=38
+  [PASS] cyc= 13 PC=38 STR (e5806064) | ALURes=00000064 Res=00000000 RW=0 MW=1 PCS=0 Flags=0110 -> NextPC=3c
+  [PASS] cyc= 14 PC=3c LDR (e590a064) | ALURes=00000064 Res=00000007 RW=1 MW=0 PCS=0 Flags=0110 -> NextPC=40
+--------------------------------------------------------------------------------
+[END  ] TEST 5: INTEGRATION (All 7 Instructions + Data Deps + Mem + Branch) -> PASS (checks=16, pass=16, fail=0)
+================================================================================
+[START] TEST 6: RESET / SEQUENTIAL (Cold Reset, Mid-Run Reset & Re-Execution)
+--------------------------------------------------------------------------------
+  [PASS] RESET (TEST 6 initial cold reset): PC=0x00000000 Flags=0000
+  [PASS] cyc=  0 PC=00 SUB (e04f000f) | ALURes=00000000 Res=00000000 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=04
+  [PASS] cyc=  1 PC=04 ADD (e2801007) | ALURes=00000007 Res=00000007 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=08
+  [PASS] cyc=  2 PC=08 ADD (e2802009) | ALURes=00000009 Res=00000009 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=0c
+  [PASS] cyc=  3 PC=0c SUB (e0513002) | ALURes=fffffffe Res=fffffffe RW=1 MW=0 PCS=0 Flags=1000 -> NextPC=10
+  [PASS] cyc=  4 PC=10 ORR (e1814002) | ALURes=0000000f Res=0000000f RW=1 MW=0 PCS=0 Flags=1000 -> NextPC=14
+  [INFO] Mid-run state before reset: PC=0x00000014 Flags=1000 -> asserting reset
+  [PASS] RESET (TEST 6 mid-run reset): PC=0x00000000 Flags=0000
+  [PASS] cyc=  0 PC=00 SUB (e04f000f) | ALURes=00000000 Res=00000000 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=04
+  [PASS] cyc=  1 PC=04 ADD (e2801007) | ALURes=00000007 Res=00000007 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=08
+  [PASS] cyc=  2 PC=08 ADD (e2802009) | ALURes=00000009 Res=00000009 RW=1 MW=0 PCS=0 Flags=0000 -> NextPC=0c
+  [PASS] cyc=  3 PC=0c SUB (e0513002) | ALURes=fffffffe Res=fffffffe RW=1 MW=0 PCS=0 Flags=1000 -> NextPC=10
+  [PASS] cyc=  4 PC=10 ORR (e1814002) | ALURes=0000000f Res=0000000f RW=1 MW=0 PCS=0 Flags=1000 -> NextPC=14
+  [PASS] cyc=  5 PC=14 AND (e2045006) | ALURes=00000006 Res=00000006 RW=1 MW=0 PCS=0 Flags=1000 -> NextPC=18
+  [PASS] cyc=  6 PC=18 STR (e5805040) | ALURes=00000040 Res=00000000 RW=0 MW=1 PCS=0 Flags=1000 -> NextPC=1c
+  [PASS] cyc=  7 PC=1c LDR (e5906040) | ALURes=00000040 Res=00000006 RW=1 MW=0 PCS=0 Flags=1000 -> NextPC=20
+  [PASS] cyc=  8 PC=20 SUB (e0557006) | ALURes=00000000 Res=00000000 RW=1 MW=0 PCS=0 Flags=0110 -> NextPC=24
+  [PASS] cyc=  9 PC=24 BEQ (0a000000) | ALURes=0000002c Res=0000002c RW=0 MW=0 PCS=1 Flags=0110 -> NextPC=2c
+  [PASS] cyc= 10 PC=2c ADD (e2868004) | ALURes=0000000a Res=0000000a RW=1 MW=0 PCS=0 Flags=0110 -> NextPC=30
+--------------------------------------------------------------------------------
+[END  ] TEST 6: RESET / SEQUENTIAL (Cold Reset, Mid-Run Reset & Re-Execution) -> PASS (checks=18, pass=18, fail=0)
+================================================================================
+FINAL SCOREBOARD SUMMARY: total=114, pass=114, fail=0 ->    ALL TESTS PASSED
+================================================================================

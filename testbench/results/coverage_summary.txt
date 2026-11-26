@@ -1,0 +1,43 @@
+========================================================================
+         ARM SINGLE-CYCLE PROCESSOR - FUNCTIONAL COVERAGE SUMMARY       
+========================================================================
+
+1. INSTRUCTION COVERAGE : PASS (7/7 required instructions executed)
+   - ADD : 24
+   - SUB : 26
+   - AND : 8
+   - ORR : 8
+   - LDR : 22
+   - STR : 8
+   - BEQ : 11
+   - B   : 0 (halt / unconditional)
+
+2. BRANCH COVERAGE      : PASS
+   - BEQ Taken          : 7
+   - BEQ Not-Taken      : 4
+   - BEQ Forward Jump   : 9
+   - BEQ Backward Jump  : 2
+
+3. MEMORY COVERAGE      : PASS
+   - Unique Word Addrs  : 13
+   - Total LDR / STR    : 22 / 8
+   - Address Overwrites : 1
+   - Read-After-Write   : 7
+   - Zero / Non-Zero    : 3 / 27
+
+4. OPERAND COVERAGE     : PASS
+   - Zero Operands      : 26
+   - Equal / Unequal    : 20 / 46
+   - Positive / Negative: 57 / 11
+   - Boundary Values    : 7 (0x7FFFFFFF / 0x80000000 / 0xFFFFFFFF)
+   - All-Ones Pattern   : 4
+   - Alternating Bits   : 3 (0xAAAAAAAA / 0x55555555)
+   - Single-Bit Masks   : 21
+
+5. INTEGRATION & RESET  : PASS
+   - Integration Instr  : 15 (7-instr mask = 1111111)
+   - Reset Checks Total : 7 (Mid-run resets = 1)
+
+========================================================================
+OVERALL COVERAGE STATUS :  100% PASS (5/5 categories satisfied)
+========================================================================
